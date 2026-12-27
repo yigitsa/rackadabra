@@ -1,1 +1,37 @@
-# rackadabra
+# Rackadabra
+
+Your letters go in, words come out. A small Chrome extension that finds words for tile games, in a side panel.
+
+![Rackadabra showing words that build on letters already on the board](docs/store/2-board.png)
+
+- Blanks score 0 and are highlighted in each word.
+- Filter letters are **on the board** (green) or **from your letters** (tan). Click one to switch.
+- Starts, ends, contains and length. Advanced adds several parts, either/or (`AT/ET/OT`), exact positions and ranges.
+- DL and TL squares, the 7-letter bonus, and 8-letter words that need one tile from the board.
+- Definitions when you rest the pointer on a word.
+
+It works offline, has no tracking and can't read the sites you visit. See the [privacy policy](PRIVACY.md).
+
+## Build it
+
+You need Node.js and the word list, which isn't included: see [data/README.md](data/README.md).
+
+```bash
+npm install && npm run build
+```
+
+Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick `release/rackadabra`.
+
+`npm test` runs the tests. Those that need the word list are skipped without it.
+
+## How it works
+
+- `src/engine`: search, scoring and sorting, with no UI. `tests/property.test.ts` checks it against a naive solver.
+- `src/form.ts`: input behaviour. `src/ui`: components.
+
+**Scores** leave out word multipliers and crossing words. Letters already on the board count at face value.
+
+## Credits
+
+Words and definitions: [NASPA Word List 2023](https://scrabbleplayers.org/w/NWL2023), © NASPA.
+Not affiliated with NASPA or any game publisher.

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Rackadabra: Word Finder & Unscrambler",
+  "short_name": "Rackadabra",
+  "version": "1.0.0",
+  "description": "Find words from your letters in a side panel: blanks, board letters, patterns, scores and definitions. Works offline.",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Open Rackadabra",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

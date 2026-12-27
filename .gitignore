@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+public/words.txt
+public/defs.txt
+release
+data/*
+!data/README.md
