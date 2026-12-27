@@ -31,7 +31,9 @@ Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked*
 
 **Scores** leave out word multipliers and crossing words. Letters already on the board count at face value.
 
-## Credits
+## Licence and credits
+
+The code is under the [MIT licence](LICENSE). That does not cover the word list or its definitions.
 
 Words and definitions: [NASPA Word List 2023](https://scrabbleplayers.org/w/NWL2023), © NASPA.
 Not affiliated with NASPA or any game publisher.
