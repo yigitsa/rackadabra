@@ -16,7 +16,8 @@
   font: 15px/1.45 Rubik, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); }
+/* Chrome gives the body of extension pages its own font and size; `inherit` takes ours back. */
+body { margin: 0; font: inherit; background: var(--bg); color: var(--text); }
 main { max-width: 1060px; margin: 0 auto; padding: 20px 16px 60px; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
