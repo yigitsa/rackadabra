@@ -1,6 +1,6 @@
 # Rackadabra
 
-Your letters go in, words come out. A small Chrome extension that finds words for tile games, in a side panel.
+Your letters go in, words come out. A small Chrome extension that finds words for Scrabble® and other tile games, in a side panel.
 
 ![Rackadabra showing words that build on letters already on the board](docs/store/2-board.png)
 
@@ -37,4 +37,5 @@ The code is under the [MIT licence](LICENSE). That does not cover the word list 
 The font is [Rubik](https://github.com/googlefonts/rubik), under the [SIL Open Font License](extension/licenses/Rubik-OFL.txt).
 
 Words and definitions: [NASPA Word List 2023](https://scrabbleplayers.org/w/NWL2023), © NASPA.
-Not affiliated with NASPA or any game publisher.
+SCRABBLE® is a trademark of Hasbro, Inc. in the USA and Canada, and of Mattel elsewhere.
+Rackadabra is not affiliated with or endorsed by Hasbro, Mattel, NASPA or any game publisher.

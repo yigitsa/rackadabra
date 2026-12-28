@@ -186,7 +186,7 @@ export function App() {
             <option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option>
           </select></label>
         </p>
-        <p>Words and definitions: <Out href={WORD_LIST.url}>{WORD_LIST.name}</Out>, © NASPA. Not affiliated with NASPA or any game publisher.</p>
+        <p>Words and definitions: <Out href={WORD_LIST.url}>{WORD_LIST.name}</Out>, © NASPA. SCRABBLE® is a trademark of Hasbro, Inc. in the USA and Canada, and of Mattel elsewhere. {APP_NAME} is not affiliated with or endorsed by Hasbro, Mattel, NASPA or any game publisher.</p>
       </footer>
     </main>
   );
