@@ -24,18 +24,18 @@ interface ChromeApi {
   tabs: { query(q: { url: string }): Promise<Tab[]> };
   scripting: { executeScript(o: { target: { tabId: number }; func: () => string }): Promise<{ result?: string }[]> };
 }
-const chromeApi = (globalThis as { chrome?: Partial<ChromeApi> }).chrome;
+declare const chrome: ChromeApi;
 
-export const canSync = Boolean(chromeApi?.scripting && chromeApi.tabs);
+export const canSync = typeof chrome !== 'undefined' && Boolean(chrome.scripting && chrome.tabs);
 
 export async function syncRack(): Promise<RackTile[]> {
-  const { tabs, scripting } = chromeApi as ChromeApi;
-  const open = await tabs.query({ url: 'https://playscrabble.com/*' });
+  // Written out in full: the Chrome Web Store's check for unused permissions looks for chrome.scripting.
+  const open = await chrome.tabs.query({ url: 'https://playscrabble.com/*' });
   if (!open.length) throw new Error('No playscrabble.com tab is open.');
   open.sort((a, b) => Number(b.active) - Number(a.active) || (b.lastAccessed ?? 0) - (a.lastAccessed ?? 0));
   for (const tab of open) {
     if (tab.id === undefined) continue;
-    const [res] = await scripting.executeScript({ target: { tabId: tab.id }, func: readRack }).catch(() => []);
+    const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readRack }).catch(() => []);
     if (res?.result) return typeRack([], 0, res.result).tiles;
   }
   throw new Error('No rack found. Is a game open on the board view?');

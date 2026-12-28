@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Rackadabra: Word Finder & Unscrambler",
   "short_name": "Rackadabra",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Word finder for Scrabble® and other tile games: blanks, board letters, patterns, scores and definitions. Works offline.",
   "minimum_chrome_version": "123",
   "permissions": [
