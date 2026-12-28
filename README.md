@@ -34,6 +34,7 @@ Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked*
 ## Licence and credits
 
 The code is under the [MIT licence](LICENSE). That does not cover the word list or its definitions.
+The font is [Rubik](https://github.com/googlefonts/rubik), under the [SIL Open Font License](extension/licenses/Rubik-OFL.txt).
 
 Words and definitions: [NASPA Word List 2023](https://scrabbleplayers.org/w/NWL2023), © NASPA.
 Not affiliated with NASPA or any game publisher.
