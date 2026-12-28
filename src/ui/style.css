@@ -26,6 +26,7 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -0.2px; }
 .help { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .help h3 { margin: 0; font-size: 14px; }
 .help p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.help p + h3 { margin-top: 12px; }
 .help ul { margin: 10px 0 14px; padding: 0; list-style: none; }
 .help li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); }
 .help li:last-child { border-bottom: 1px solid var(--line); }

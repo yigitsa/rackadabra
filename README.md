@@ -9,8 +9,12 @@ Your letters go in, words come out. A small Chrome extension that finds words fo
 - Starts, ends, contains and length. Advanced adds several parts, either/or (`AT/ET/OT`), exact positions and ranges.
 - DL and TL squares, the 7-letter bonus, and 8-letter words that need one tile from the board.
 - Definitions when you rest the pointer on a word.
+- **Read from game** copies your letters from an open playscrabble.com tab, only when you click it.
 
-It works offline, has no tracking and can't read the sites you visit. See the [privacy policy](PRIVACY.md).
+It works offline, has no tracking and has no access to any site except playscrabble.com. See the [privacy policy](PRIVACY.md).
+
+> **Read from game is unofficial.** The game's terms of service restrict third-party tools and reading data from the game,
+> so using it could put a game account at risk. That's your choice: typing your letters works just as well.
 
 ## Build it
 
@@ -27,7 +31,7 @@ Then open `chrome://extensions`, turn on Developer mode, choose **Load unpacked*
 ## How it works
 
 - `src/engine`: search, scoring and sorting, with no UI. `tests/property.test.ts` checks it against a naive solver.
-- `src/form.ts`: input behaviour. `src/ui`: components.
+- `src/form.ts`: input behaviour. `src/sync.ts`: reads the rack. `src/ui`: components.
 
 **Scores** leave out word multipliers and crossing words. Letters already on the board count at face value.
 

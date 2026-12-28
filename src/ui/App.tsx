@@ -10,6 +10,7 @@ import {
   placePreview, toQuery, tidyFilter, toSimple, toggleSource, typeFilter, typeRack,
 } from '../form.ts';
 import { APP_NAME, AUTHOR, ISSUES, PRIVACY, REPO, WORD_LIST } from '../links.ts';
+import { canSync, syncRack } from '../sync.ts';
 import { DefinitionArea } from './Definition.tsx';
 import { Help } from './Help.tsx';
 import { Results } from './Results.tsx';
@@ -89,6 +90,7 @@ export function App() {
   const [advanced, setAdvanced] = useSaved<boolean>('advanced', false);
   const [sortBy, setSortBy] = useSaved<SortBy>('sort', 'score');
   const [group, setGroup] = useSaved<boolean>('group', true);
+  const [syncNote, setSyncNote] = useState('');
   const [theme, setTheme] = useSaved<Theme>('theme', 'auto');
   const [help, setHelp] = useState(false);
 
@@ -106,6 +108,16 @@ export function App() {
   const inFilters = filterLetters(form);
   const hasFilterLetters = inFilters.board.length + inFilters.rack.length > 0;
 
+  const sync = async () => {
+    try {
+      const rack = await syncRack();
+      setForm({ ...emptyForm(), rack });
+      setSyncNote('');
+    } catch (e) {
+      setSyncNote((e as Error).message);
+    }
+  };
+
   return (
     <main>
       <header>
@@ -117,7 +129,9 @@ export function App() {
         <div class="rack-row">
           <TileInput label="Your letters" placeholder="Your letters, ? for a blank" big autoFocus tiles={form.rack} view={rackView} onType={typeRack}
             onChange={(rack) => patch({ rack })} onTileClick={(i) => patch({ rack: cyclePremium(form.rack, i) })} />
+          {canSync && <button type="button" class="primary" title="Copies the letters on your rack from an open playscrabble.com tab" onClick={() => void sync()}>Read from game</button>}
         </div>
+        {syncNote && <p class="error" role="alert">{syncNote}</p>}
         {form.rack.length > 0 && <p class="note">Click a letter to mark it as landing on a DL or TL square.</p>}
 
         <div class="filters">
