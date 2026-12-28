@@ -84,10 +84,24 @@ export function splitOptions(field: FilterField): FilterTile[][] {
   return options.filter((o) => o.length > 0);
 }
 
-/** The distinct letters now in the filters, by where they come from, in the order shown. */
+/**
+ * The letters now in the filters, by where they come from, as typed: ARR gives A, R, R.
+ * Alternatives share letters because only one of them is used: AT/ET gives A, T, E.
+ */
 export function filterLetters(form: Form): { board: string[]; rack: string[] } {
-  const tiles = [form.starts, ...form.contains.map((r) => r.tiles), form.ends].flat().filter((t) => t.letter !== OR);
-  const pick = (fromRack: boolean) => [...new Set(tiles.filter((t) => t.fromRack === fromRack).map((t) => t.letter))];
+  const tiles = [form.starts, ...form.contains.map((r) => r.tiles), form.ends].flatMap((field) => {
+    const needed: FilterTile[] = [];
+    for (const option of splitOptions(field)) {
+      const spare = [...needed];
+      for (const t of option) {
+        const at = spare.findIndex((s) => s.letter === t.letter && s.fromRack === t.fromRack);
+        if (at < 0) needed.push(t);
+        else spare.splice(at, 1);
+      }
+    }
+    return needed;
+  });
+  const pick = (fromRack: boolean) => tiles.filter((t) => t.fromRack === fromRack).map((t) => t.letter);
   return { board: pick(false), rack: pick(true) };
 }
 

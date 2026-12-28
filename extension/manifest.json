@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Rackadabra: Word Finder & Unscrambler",
   "short_name": "Rackadabra",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find words from your letters in a side panel: blanks, board letters, patterns, scores and definitions. Works offline.",
   "minimum_chrome_version": "121",
   "permissions": [

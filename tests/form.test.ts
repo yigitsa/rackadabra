@@ -90,9 +90,21 @@ it('previews positions', () => {
 });
 
 describe('letters named in the filter note', () => {
-  it('lists each letter once per source, without separators', () => {
+  it.each(['ARR', 'RAR', 'RRA'])('keeps repeated letters, in the order typed: %s', (letters) => {
+    const all = [...letters];
+    expect(filterLetters(form({ starts: field(letters) })).board).toEqual(all);
+    expect(filterLetters(form({ ends: field(letters) })).board).toEqual(all);
+    expect(filterLetters(form({ contains: [{ ...newRow(1), tiles: field(letters) }] })).board).toEqual(all);
+  });
+  it('lists letters of several filters one after the other', () => {
+    expect(filterLetters(form({ starts: field('re'), ends: field('er') })).board).toEqual(['R', 'E', 'E', 'R']);
+  });
+  it('counts a letter shared by alternatives once, but a repeat within one twice', () => {
+    expect(filterLetters(form({ starts: field('at/et/ott') })).board).toEqual(['A', 'T', 'E', 'O', 'T']);
+  });
+  it('splits letters by source, without separators', () => {
     const f = form({ starts: field('x'), ends: toggleSource(field('t'), 0), contains: [{ ...newRow(1), tiles: field('at/xt') }] });
-    expect(filterLetters(f)).toEqual({ board: ['X', 'A', 'T'], rack: ['T'] });
+    expect(filterLetters(f)).toEqual({ board: ['X', 'A', 'T', 'X'], rack: ['T'] });
   });
   it('is empty once the filters are', () => {
     expect(filterLetters(form({ rack: rack('A') }))).toEqual({ board: [], rack: [] });

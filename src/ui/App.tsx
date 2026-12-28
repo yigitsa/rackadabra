@@ -49,7 +49,7 @@ function FilterInput(p: { label: string; tiles: FilterTile[]; onChange: (t: Filt
 }
 
 const MiniTiles = ({ letters, kind }: { letters: string[]; kind: 'board' | 'rack' }) => (
-  <>{letters.map((l) => <i key={l} class={`tile ${kind} mini`}>{l}</i>)}</>
+  <>{letters.map((l, i) => <i key={i} class={`tile ${kind} mini`}>{l}</i>)}</>
 );
 
 const Out = ({ href, children }: { href: string; children: ComponentChildren }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;

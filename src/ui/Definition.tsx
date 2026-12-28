@@ -1,16 +1,18 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { loadDefinitions } from '../dictionary.ts';
+import { placeTip } from './place.ts';
 
 const HOVER_DELAY = 1000;
 
-interface Shown { word: string; text: string; top: number; left: number; above: boolean }
+interface Shown { word: string; text: string; el: HTMLElement }
 
 /** Shows the definition of any [data-word] inside it: after a 1 s hover, or at once on click. */
 export function DefinitionArea({ children }: { children: ComponentChildren }) {
   const [shown, setShown] = useState<Shown | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const current = useRef<Element | null>(null);
+  const tip = useRef<HTMLDivElement>(null);
 
   const close = () => {
     clearTimeout(timer.current);
@@ -24,10 +26,17 @@ export function DefinitionArea({ children }: { children: ComponentChildren }) {
     const word = el.dataset.word!;
     const text = await loadDefinitions().then((d) => d.get(word) || 'No definition in the word list.', () => 'Definitions could not be loaded.');
     if (current.current !== el || !el.isConnected) return; // moved on while loading
-    const r = el.getBoundingClientRect();
-    const above = r.bottom + 170 > innerHeight && r.top > 170;
-    setShown({ word, text, above, top: above ? r.top - 6 : r.bottom + 6, left: Math.max(8, Math.min(r.left, innerWidth - 336)) });
+    setShown({ word, text, el });
   };
+
+  // Runs before the browser paints, so the tooltip never shows in the wrong place.
+  useLayoutEffect(() => {
+    const box = tip.current;
+    if (!box || !shown) return;
+    box.style.maxHeight = '';
+    const { clientWidth: width, clientHeight: height } = document.documentElement;
+    Object.assign(box.style, placeTip(shown.el.getBoundingClientRect(), box.getBoundingClientRect(), { width, height }));
+  }, [shown]);
 
   const target = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-word]');
 
@@ -56,7 +65,7 @@ export function DefinitionArea({ children }: { children: ComponentChildren }) {
     >
       {children}
       {shown && (
-        <div class="definition" role="status" style={{ top: shown.top, left: shown.left, transform: shown.above ? 'translateY(-100%)' : undefined }}>
+        <div class="definition" role="status" ref={tip}>
           <strong>{shown.word}</strong>
           {shown.text.split(' / ').map((s) => <p key={s}>{s}</p>)}
         </div>
