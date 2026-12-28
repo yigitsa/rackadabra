@@ -32,8 +32,9 @@ h1 { margin: 0; font-size: 18px; letter-spacing: -0.2px; }
 .help li button { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 .help li button:hover { border-color: var(--accent); }
 footer { margin-top: 36px; padding: 14px 4px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-footer p { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 6px; }
+footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin: 0 0 6px; }
 footer p:last-child { display: block; }
+.theme select { height: 28px; margin-left: 4px; padding: 0 4px; border-radius: 6px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 form { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }

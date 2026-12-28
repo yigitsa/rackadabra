@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { loadDefinitions, loadWords } from '../dictionary.ts';
 import { letterValue } from '../engine/score.ts';
 import { search } from '../engine/search.ts';
@@ -14,6 +14,8 @@ import { DefinitionArea } from './Definition.tsx';
 import { Help } from './Help.tsx';
 import { Results } from './Results.tsx';
 import { TileInput, type TileView } from './TileInput.tsx';
+
+type Theme = 'auto' | 'light' | 'dark';
 
 const LENGTHS = Array.from({ length: MAX_WORD - 1 }, (_, i) => i + 2);
 
@@ -87,7 +89,11 @@ export function App() {
   const [advanced, setAdvanced] = useSaved<boolean>('advanced', false);
   const [sortBy, setSortBy] = useSaved<SortBy>('sort', 'score');
   const [group, setGroup] = useSaved<boolean>('group', true);
+  const [theme, setTheme] = useSaved<Theme>('theme', 'auto');
   const [help, setHelp] = useState(false);
+
+  // Every colour in style.css is a light-dark() pair, so this one property switches them all.
+  useLayoutEffect(() => { document.documentElement.style.colorScheme = theme === 'auto' ? '' : theme; }, [theme]);
 
   useEffect(() => {
     loadWords().then((w) => { setWords(w); loadDefinitions().catch(() => {}); }, (e: Error) => setError(e.message));
@@ -176,6 +182,9 @@ export function App() {
         <p>
           <Out href={REPO}>Source code</Out><Out href={ISSUES}>Report a problem</Out><Out href={PRIVACY}>Privacy</Out>
           <span>Made by <Out href={AUTHOR.url}>{AUTHOR.name}</Out></span>
+          <label class="theme">Theme <select value={theme} onChange={(e) => setTheme(e.currentTarget.value as Theme)}>
+            <option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option>
+          </select></label>
         </p>
         <p>Words and definitions: <Out href={WORD_LIST.url}>{WORD_LIST.name}</Out>, © NASPA. Not affiliated with NASPA or any game publisher.</p>
       </footer>
